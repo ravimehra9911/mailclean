@@ -1,5 +1,5 @@
 // /llms.txt — a plain-text summary of MailClean for AI assistants (https://llmstxt.org).
-import { DESCRIPTION, DEVELOPER, DOWNLOAD_FILES, downloadUrl, REPO_URL, SITE_URL, VERSION } from "@/lib/site";
+import { LONG_DESCRIPTION, DEVELOPER, DOWNLOAD_FILES, downloadUrl, REPO_URL, SITE_URL, VERSION } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -7,7 +7,7 @@ export function GET() {
   const downloads = Object.entries(DOWNLOAD_FILES).map(([os, file]) => `- [${os}](${downloadUrl(file)})`).join("\n");
   const body = `# MailClean
 
-> ${DESCRIPTION}
+> ${LONG_DESCRIPTION}
 
 MailClean is a free, open-source (MIT) desktop app${VERSION ? ` (current version ${VERSION})` : ""} that helps people clean up crowded email inboxes. It connects to a mailbox, ranks every sender by how many emails they sent, how much storage they use and how many were never opened, and lets the user unsubscribe or move thousands of emails to Trash or Archive in one click. It was built by ${DEVELOPER.name} (${DEVELOPER.url}).
 
@@ -41,6 +41,8 @@ ${downloads}
 
 - [Website](${SITE_URL}/): features, screenshots, downloads and FAQ
 - [Live demo](${SITE_URL}/demo): try it in the browser with sample data
+- [Comparison with other inbox cleaners](${SITE_URL}/compare)
+- Guides: [Gmail cleaner](${SITE_URL}/gmail-cleaner), [Yahoo Mail cleaner](${SITE_URL}/yahoo-mail-cleaner), [iCloud Mail cleaner](${SITE_URL}/icloud-mail-cleaner)
 - [Source code](${REPO_URL}) (MIT license)
 - [Report an issue](${REPO_URL}/issues)
 - [Developer: ${DEVELOPER.name}](${DEVELOPER.url})

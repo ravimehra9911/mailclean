@@ -73,7 +73,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description:
       "See who fills your inbox, bulk-delete and unsubscribe across Gmail, Yahoo, iCloud and more. Free, private, open source — runs on your computer.",
-    url: "/",
+    url: `${SITE_URL}/`,
     siteName: SITE_NAME,
     type: "website",
     locale: "en_US",
@@ -263,7 +263,7 @@ export default async function SitePage() {
           <nav className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
             <a href="#" className="flex items-center gap-2" aria-label="MailClean home">
               <img
-                src="/brand/mailclean-mark.png"
+                src="/brand/mailclean-mark-sm.png"
                 alt=""
                 width={50}
                 height={28}
@@ -334,7 +334,10 @@ export default async function SitePage() {
                 license
               </a>
             </div>
-            <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-semibold tracking-tight md:text-6xl">
+            <p className="mt-6 text-sm font-medium tracking-wide text-accent">
+              Free email cleaner for Gmail, Yahoo &amp; iCloud
+            </p>
+            <h1 className="mx-auto mt-3 max-w-3xl text-4xl font-semibold tracking-tight md:text-6xl">
               Clean up every inbox{" "}
               <span className="shimmer-text">in one place</span>
             </h1>
@@ -705,7 +708,7 @@ export default async function SitePage() {
           <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-4 px-4 pt-8 pb-4 text-sm text-subtle">
             <span className="flex items-center gap-2 font-medium text-ink">
               <img
-                src="/brand/mailclean-mark.png"
+                src="/brand/mailclean-mark-sm.png"
                 alt=""
                 width={36}
                 height={20}
@@ -728,6 +731,16 @@ export default async function SitePage() {
               <ShareEmbed />
             </div>
           </div>
+          <nav aria-label="Guides and comparisons" className="mx-auto flex max-w-6xl flex-wrap gap-x-4 gap-y-1 px-4 pt-2 text-xs text-subtle">
+            <a href="/gmail-cleaner" className="hover:text-ink">Gmail cleaner</a>
+            <a href="/yahoo-mail-cleaner" className="hover:text-ink">Yahoo Mail cleaner</a>
+            <a href="/icloud-mail-cleaner" className="hover:text-ink">iCloud Mail cleaner</a>
+            <a href="/alternatives/clean-email" className="hover:text-ink">Clean Email alternative</a>
+            <a href="/alternatives/unroll-me" className="hover:text-ink">Unroll.Me alternative</a>
+            <a href="/alternatives/cleanfox" className="hover:text-ink">Cleanfox alternative</a>
+            <a href="/alternatives/sanebox" className="hover:text-ink">SaneBox alternative</a>
+            <a href="/alternatives/mailstrom" className="hover:text-ink">Mailstrom alternative</a>
+          </nav>
           <div className="mx-auto flex max-w-6xl justify-center px-4 py-5 text-sm text-subtle">
             <a
               href={GITHUB_USER}

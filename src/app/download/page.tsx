@@ -6,6 +6,7 @@ import { Downloads } from "@/components/site/Effects";
 import { DOWNLOADS, dl, INSTALL, MS_STORE_URL } from "@/components/site/Platforms";
 import { getDownloadCounts, type InstallerKey } from "@/lib/downloads";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { breadcrumb, JsonLd, webPage } from "@/components/site/JsonLd";
 
 // Download page: installers for every platform (each card has a "How to install" popup) and other ways to get MailClean.
 
@@ -33,10 +34,11 @@ export default async function DownloadPage() {
     <DownloadCountsProvider initial={counts}>
       <div className="min-h-screen">
         <Analytics />
+        <JsonLd data={{ "@graph": [webPage("/download", TITLE, DESCRIPTION), breadcrumb([["Download", "/download"]])] }} />
         <header className="sticky top-0 z-20 border-b border-line bg-bg/85 backdrop-blur">
           <nav className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
             <a href="/" className="flex items-center gap-2 font-semibold">
-              <img src="/brand/mailclean-mark.png" alt="" width={50} height={28} className="h-7 w-auto" /> MailClean
+              <img src="/brand/mailclean-mark-sm.png" alt="" width={50} height={28} className="h-7 w-auto" /> MailClean
             </a>
             <div className="ml-auto flex items-center gap-4 text-sm text-subtle">
               <a href="/demo" className="hidden hover:text-ink sm:inline">Live demo</a>

@@ -4,6 +4,7 @@ import { Analytics } from "@/components/site/Analytics";
 import { CompareTable } from "@/components/site/CompareTable";
 import { CHECKED, COMPETITORS } from "@/lib/competitors";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { breadcrumb, JsonLd, webPage } from "@/components/site/JsonLd";
 
 const TITLE = "Best inbox cleaners compared: MailClean vs Clean Email, Unroll.Me, Cleanfox, SaneBox & more";
 const DESCRIPTION = "Side-by-side comparison of email cleaners — price, privacy, where your email is processed, unsubscribe, bulk delete and rules. MailClean is free, open source and runs on your computer.";
@@ -21,10 +22,11 @@ export default function ComparePage() {
   return (
     <div className="min-h-screen">
       <Analytics />
+      <JsonLd data={{ "@graph": [webPage("/compare", TITLE, DESCRIPTION), breadcrumb([["Compare", "/compare"]])] }} />
       <header className="sticky top-0 z-20 border-b border-line bg-bg/85 backdrop-blur">
         <nav className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3">
           <a href="/" className="flex items-center gap-2 font-semibold">
-            <img src="/brand/mailclean-mark.png" alt="" width={50} height={28} className="h-7 w-auto" /> MailClean
+            <img src="/brand/mailclean-mark-sm.png" alt="" width={50} height={28} className="h-7 w-auto" /> MailClean
           </a>
           <div className="ml-auto flex items-center gap-4 text-sm text-subtle">
             <a href="/download" className="hidden hover:text-ink sm:inline">Download</a>
@@ -72,6 +74,13 @@ export default function ComparePage() {
             </div>
           ))}
         </section>
+
+        <p className="mt-10 text-sm text-subtle">
+          Head-to-head:{" "}
+          {COMPETITORS.map((c, i) => (
+            <span key={c.id}>{i > 0 && " · "}<a href={`/alternatives/${c.id}`} className="underline hover:text-ink">MailClean vs {c.name}</a></span>
+          ))}
+        </p>
 
         <section className="mt-12 rounded-2xl border border-line bg-card p-8 text-center">
           <h2 className="text-2xl font-semibold">Try MailClean free</h2>

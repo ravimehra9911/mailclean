@@ -1,7 +1,7 @@
 // JSON-LD structured data for search engines (and AI assistants): the website, the app as a
 // SoftwareApplication, the developer, and the FAQ. Only facts that are true — no ratings or reviews.
 
-import { DESCRIPTION, DEVELOPER, DOWNLOAD_FILES, downloadUrl, REPO_URL, SITE_NAME, SITE_URL } from "@/lib/site";
+import { LONG_DESCRIPTION, DEVELOPER, DOWNLOAD_FILES, downloadUrl, REPO_URL, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export function StructuredData({ faq, version }: { faq: { q: string; a: string }[]; version: string }) {
   const data = {
@@ -12,7 +12,7 @@ export function StructuredData({ faq, version }: { faq: { q: string; a: string }
         "@id": `${SITE_URL}/#website`,
         url: `${SITE_URL}/`,
         name: SITE_NAME,
-        description: DESCRIPTION,
+        description: LONG_DESCRIPTION,
         inLanguage: "en",
         publisher: { "@id": `${SITE_URL}/#developer` },
       },
@@ -27,7 +27,7 @@ export function StructuredData({ faq, version }: { faq: { q: string; a: string }
         "@type": "SoftwareApplication",
         "@id": `${SITE_URL}/#app`,
         name: SITE_NAME,
-        description: DESCRIPTION,
+        description: LONG_DESCRIPTION,
         url: `${SITE_URL}/`,
         applicationCategory: "UtilitiesApplication",
         applicationSubCategory: "Email cleanup",
