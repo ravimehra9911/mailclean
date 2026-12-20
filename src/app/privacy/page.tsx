@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Analytics, AnalyticsSettings } from "@/components/site/Analytics";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { breadcrumb, JsonLd, webPage } from "@/components/site/JsonLd";
 
 // Privacy policy for the MailClean app and website (also used for the Microsoft Store listing).
 // Keep it in line with what the code does: src/lib/providers/*, src/components/site/Analytics.tsx.
@@ -33,10 +34,11 @@ export default function PrivacyPolicy() {
   return (
     <div className="min-h-screen">
       <Analytics />
+      <JsonLd data={{ "@graph": [webPage("/privacy", TITLE, DESCRIPTION), breadcrumb([["Privacy policy", "/privacy"]])] }} />
       <header className="sticky top-0 z-20 border-b border-line bg-bg/85 backdrop-blur">
         <nav className="mx-auto flex max-w-3xl items-center gap-4 px-4 py-3">
           <a href="/" className="flex items-center gap-2 font-semibold">
-            <img src="/brand/mailclean-mark.png" alt="" width={50} height={28} className="h-7 w-auto" /> MailClean
+            <img src="/brand/mailclean-mark-sm.png" alt="" width={50} height={28} className="h-7 w-auto" /> MailClean
           </a>
           <div className="ml-auto flex items-center gap-4 text-sm text-subtle">
             <a href="/download" className="hidden hover:text-ink sm:inline">Download</a>

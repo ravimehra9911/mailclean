@@ -7,7 +7,12 @@ export const DEVELOPER = { name: "Ravi Mehra", url: "https://github.com/ravimehr
 export const VERSION = process.env.MAILCLEAN_VERSION ?? "";
 
 export const TITLE = "MailClean — Free, Private Inbox Cleaner for Gmail, Yahoo & iCloud";
+/** Meta description: kept under ~155 characters so search results show it in full. */
 export const DESCRIPTION =
+  "Free, open-source inbox cleaner for Gmail, Yahoo & iCloud. Bulk delete and unsubscribe in one click. Runs on your computer, so your email never leaves it.";
+
+/** Longer summary for structured data and llms.txt, where length isn't cut off. */
+export const LONG_DESCRIPTION =
   "Free, open-source email cleaner for macOS, Windows and Linux. See which senders fill your Gmail, Yahoo, iCloud and IMAP inboxes, bulk-delete thousands of emails and unsubscribe in one click. Runs on your computer — your email is never uploaded.";
 
 export const KEYWORDS = [
